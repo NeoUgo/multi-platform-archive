@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "多平台素材归档",
+  "version": "2.1.2",
+  "description": "把闲鱼、微信公众号、X 和 YouTube 的图文与可取得的媒体按类型保存到本地。",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "storage", "nativeMessaging"],
+  "host_permissions": [
+    "https://img.alicdn.com/*",
+    "https://gw.alicdn.com/*",
+    "https://g.alicdn.com/*",
+    "https://img.alicdn.com.cn/*",
+    "https://img1.alicdn.com/*",
+    "https://img2.alicdn.com/*",
+    "https://img3.alicdn.com/*",
+    "https://img4.alicdn.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://www.goofish.com/*",
+    "https://*.qpic.cn/*",
+    "https://*.qlogo.cn/*",
+    "https://*.video.qq.com/*",
+    "https://*.tc.qq.com/*",
+    "https://res.wx.qq.com/*",
+    "https://mp.weixin.qq.com/*",
+    "https://pbs.twimg.com/*",
+    "https://video.twimg.com/*",
+    "https://i.ytimg.com/*"
+  ],
+  "background": {"service_worker": "background.mjs", "type": "module"},
+  "action": {"default_title": "归档当前页面"}
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>多平台素材归档</title>
+  <link rel="stylesheet" href="collect.css">
+  <script type="module" src="collect.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>多平台素材归档</h1>
+      <p>把公众号、X、YouTube 和闲鱼内容分开存到本机。</p>
+    </header>
+
+    <section aria-labelledby="source-heading">
+      <div class="row">
+        <h2 id="source-heading">内容来源</h2>
+        <button class="secondary" id="reload" type="button">重新读取</button>
+      </div>
+      <p id="source-status" role="status">正在读取当前页面…</p>
+      <div id="item" hidden>
+        <h3 id="item-title"></h3>
+        <p id="item-text" class="excerpt"></p>
+        <p id="media-hint" class="muted"></p>
+      </div>
+      <fieldset id="listing" hidden>
+        <legend>选择要保存的商品</legend>
+        <div id="listing-items" class="choices"></div>
+        <p id="selection-status" class="muted" aria-live="polite"></p>
+      </fieldset>
+    </section>
+
+    <section aria-labelledby="destination-heading">
+      <div class="row">
+        <h2 id="destination-heading">保存内容和位置</h2>
+        <button class="secondary" id="choose" type="button">选择默认文件夹</button>
+      </div>
+      <p id="folder" role="status">尚未选择保存位置。</p>
+      <div class="outputs" id="outputs" hidden>
+        <div class="output"><label><input type="checkbox" id="type-text"> 文案</label><small id="location-text">默认文件夹</small><button class="secondary" type="button" id="choose-text">单独选目录</button></div>
+        <div class="output"><label><input type="checkbox" id="type-images"> 图片</label><small id="location-images">默认文件夹</small><button class="secondary" type="button" id="choose-images">单独选目录</button></div>
+        <div class="output"><label><input type="checkbox" id="type-videos"> 视频</label><small id="location-videos">默认文件夹</small><button class="secondary" type="button" id="choose-videos">单独选目录</button></div>
+        <div class="output"><label><input type="checkbox" id="type-audio"> 音频</label><small id="location-audio">默认文件夹</small><button class="secondary" type="button" id="choose-audio">单独选目录</button></div>
+      </div>
+      <details id="import" hidden>
+        <summary>导入已有的视频或音频</summary>
+        <label for="import-videos">本地视频</label>
+        <input id="import-videos" type="file" accept="video/*,.mp4,.mov,.webm" multiple>
+        <label for="import-audio">本地音频</label>
+        <input id="import-audio" type="file" accept="audio/*,.mp3,.m4a,.wav,.flac,.ogg,.aac,.amr" multiple>
+      </details>
+    </section>
+
+    <div class="actions">
+      <button id="save" type="button" disabled>保存所选内容</button>
+      <button id="stop" class="secondary" type="button" hidden>停止后续商品</button>
+      <p id="progress" role="status" aria-live="polite"></p>
+    </div>
+    <section id="result" aria-labelledby="result-heading" hidden>
+      <h2 id="result-heading">保存结果</h2>
+      <ul id="result-list"></ul>
+    </section>
+  </main>
+</body>
+</html>
