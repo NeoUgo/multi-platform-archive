@@ -33,11 +33,13 @@ export function readGoofishPage() {
     const firstLine = description.split('\n')[0];
     const title = firstLine.match(/^【([^】]{1,120})】/)?.[1] ||
       cleanText(area.querySelector('h1')) || firstLine.slice(0, 120);
-    // Prefer the active carousel. Thumbnails only contribute explicit original URLs.
-    const mobile = Array.from(area.querySelectorAll('[class^="carouselItem--"] img'));
-    const desktop = Array.from(area.querySelectorAll('[class^="carousel-container--"] img.ant-image-img'));
+    // Slick prepends a copy of the last slide for looping. Keep the original gallery order.
+    const originalSlide = (image) => !image.closest('.slick-cloned');
+    const mobile = Array.from(area.querySelectorAll('[class^="carouselItem--"] img')).filter(originalSlide);
+    const desktop = Array.from(area.querySelectorAll('[class^="carousel-container--"] img.ant-image-img')).filter(originalSlide);
     const thumbs = Array.from(area.querySelectorAll('[class^="item-main-window-list--"] img'));
     const carousel = mobile.some(visible) || !desktop.length ? mobile : desktop;
+    // Thumbnails only contribute explicit original URLs.
     const originals = (element) => [element.getAttribute('data-original'), element.getAttribute('data-origin')];
     const gallery = carousel.map((element) => [
       ...originals(element), element.getAttribute('data-src'), element.currentSrc, element.getAttribute('src'),
