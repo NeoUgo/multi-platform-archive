@@ -56,7 +56,10 @@ export function readGoofishPage() {
         return [];
       }
     })).filter((candidates) => candidates.length);
-    return {kind: 'item', item: {platform: 'xianyu', id: ownId, url, title, description, imageCandidates, videos: [], audio: []}};
+    const players = Array.from(area.querySelectorAll('[class^="item-main-window--"] video')).filter(originalSlide);
+    const videoCandidates = players.map((player) => [player.currentSrc, player.getAttribute('src'),
+      ...Array.from(player.querySelectorAll('source[src]'), (source) => source.getAttribute('src'))].filter(Boolean));
+    return {kind: 'item', item: {platform: 'xianyu', id: ownId, url, title, description, imageCandidates, videoCandidates, audio: []}};
   }
 
   const candidates = new Map();

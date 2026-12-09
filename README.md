@@ -8,7 +8,7 @@ A desktop Chrome extension for saving content from Xianyu (Goofish), WeChat Offi
 
 | Platform | Chrome extension | With the macOS media host |
 | --- | --- | --- |
-| Xianyu (Goofish) | Listing text and product images. Select up to 12 loaded listings at a time from the collection page. | — |
+| Xianyu (Goofish) | Listing text, product images, and available MP4 previews on listing detail pages. The collection page supports batch text and image saves for up to 12 loaded listings. | — |
 | WeChat Official Accounts | Article text and images, accessible direct video files, and supported public voice clips. | — |
 | X | Post or long-form article text, images, and accessible direct MP4 links. | Video or audio from supported public posts. |
 | YouTube | Video title, available description, and thumbnail. Expand the description first to capture more text. | MP4 video or M4A audio from supported public videos and Shorts. |
@@ -38,6 +38,8 @@ The interface uses Simplified Chinese. These controls cover the daily workflow.
 | 保存所选内容 | Save the selected content. |
 
 Each archive folder is named `Title_Type_YYYY-MM-DD` using the Asia/Shanghai date. Existing archives are kept. Text is saved as TXT and Markdown. A JSON record lists saved files and any missing items. When you select the same destination for multiple types, those types share an archive folder. If Chrome requests permission for a media origin or your destination, read the prompt and approve the specific access you want to grant.
+
+For a Xianyu preview video, wait for the player to load on the listing detail page and select **视频**. Chrome may ask for access to `video.goofish.com` the first time. If the playback URL expires, refresh the listing and select **重新读取**.
 
 ## Optional macOS video and audio setup
 

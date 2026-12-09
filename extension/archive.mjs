@@ -82,6 +82,9 @@ async function openAsset(asset, platform, type) {
     credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
     signal: AbortSignal.timeout(type === 'images' ? 20000 : 180000),
   });
+  if (platform === 'xianyu' && type === 'videos' && [401, 403, 410].includes(response.status)) {
+    throw new Error('闲鱼视频地址已失效或暂不可用。请刷新商品页，再点击「重新读取」。');
+  }
   if (response.status !== 200 || !response.body) throw new Error(`服务器未返回完整文件（HTTP ${response.status}）。`);
   const length = response.headers.get('content-length');
   const encoding = response.headers.get('content-encoding');

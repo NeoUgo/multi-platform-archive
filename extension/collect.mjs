@@ -1,6 +1,6 @@
 import {readGoofishPage, readOtherPage} from './source.mjs';
 import {archiveItem, selectedAssets, TYPES} from './archive.mjs';
-import {CDN, PLATFORMS, safeResource, originPattern, goofishOriginals} from './platforms.mjs';
+import {CDN, PLATFORMS, safeResource, originPattern, goofishOriginals, goofishVideos} from './platforms.mjs';
 import {nativeCandidate, nativeStatus} from './native-media.mjs';
 
 const BATCH_LIMIT = 12;
@@ -30,8 +30,10 @@ async function capture(id) {
   const target = {tabId: id};
   const [first] = await chrome.scripting.executeScript({target, func: readGoofishPage});
   if (first?.result?.kind === 'item') {
-    const {imageCandidates, ...item} = first.result.item;
-    return {kind: 'item', item: {...item, images: goofishOriginals(imageCandidates)}};
+    const {imageCandidates, videoCandidates, ...item} = first.result.item;
+    const videos = goofishVideos(videoCandidates, item.url);
+    const hints = videoCandidates.length && !videos.length ? ['已找到商品播放器。视频加载后，可以点击「重新读取」。'] : [];
+    return {kind: 'item', item: {...item, images: goofishOriginals(imageCandidates), videos, hints}};
   }
   if (first?.result?.kind !== 'unsupported') return first?.result || {kind: 'unavailable'};
   const [frame] = await chrome.scripting.executeScript({target, func: readOtherPage, args: [CDN]});

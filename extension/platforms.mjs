@@ -3,7 +3,10 @@ export const PLATFORMS = {
 };
 
 export const CDN = {
-  xianyu: {images: ['img.alicdn.com', 'gw.alicdn.com', 'g.alicdn.com', 'img.alicdn.com.cn', 'img1.alicdn.com', 'img2.alicdn.com', 'img3.alicdn.com', 'img4.alicdn.com']},
+  xianyu: {
+    images: ['img.alicdn.com', 'gw.alicdn.com', 'g.alicdn.com', 'img.alicdn.com.cn', 'img1.alicdn.com', 'img2.alicdn.com', 'img3.alicdn.com', 'img4.alicdn.com'],
+    videos: ['video.goofish.com'],
+  },
   wechat: {
     images: ['*.qpic.cn', '*.qlogo.cn'],
     videos: ['*.video.qq.com', '*.tc.qq.com', '*.qpic.cn', 'mp.weixin.qq.com'],
@@ -29,6 +32,17 @@ export function goofishOriginals(groups) {
   return [...originals.values()];
 }
 
+export function goofishVideos(groups, base) {
+  const videos = new Map();
+  for (const candidates of groups) {
+    const video = candidates.map((value) => safeResource(value, 'xianyu', 'videos', base)).find(Boolean);
+    if (!video) continue;
+    const key = video.split('?')[0];
+    if (!videos.has(key)) videos.set(key, video);
+  }
+  return [...videos.values()];
+}
+
 export function safeResource(value, platform, type, base) {
   try {
     const url = new URL(value, base);
@@ -40,6 +54,10 @@ export function safeResource(value, platform, type, base) {
     const params = new URLSearchParams();
     if (platform === 'xianyu' && type === 'images') {
       url.pathname = url.pathname.match(goofishVariant)?.[1] || url.pathname;
+    } else if (platform === 'xianyu' && type === 'videos') {
+      if (!/\.mp4$/i.test(url.pathname)) return null;
+      // Use the player's URL as supplied. Its query is required by the video CDN.
+      return url.origin + url.pathname + url.search;
     } else if (platform === 'x' && type === 'images') {
       const photo = url.pathname.match(/^\/media\/([\w-]+)(?:\.(jpe?g|png|webp)(?::(?:small|medium|large|orig))?)?$/i);
       if (!photo) return null;
@@ -99,7 +117,7 @@ export function sourceUrl(item) {
 
 export function originPattern(url, platform, type) {
   const hostname = new URL(url).hostname;
-  if (platform === 'xianyu') return null;
+  if (platform === 'xianyu' && type === 'images') return null;
   return (CDN[platform]?.[type] || []).some((host) => host === hostname ||
     (host.startsWith('*.') && (hostname === host.slice(2) || hostname.endsWith(host.slice(1)))))
     ? `https://${hostname}/*` : null;
